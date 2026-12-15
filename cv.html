@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Alex Morgan — Curriculum Vitae</title>
+  <style>
+    :root {
+      --ink: #1a1d24;
+      --muted: #5b6470;
+      --line: #e3e6ea;
+      --accent: #0f766e;
+      --accent-soft: #e6f4f2;
+      --bg: #eef1f4;
+      --paper: #ffffff;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: "Segoe UI", system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif;
+      color: var(--ink);
+      background: var(--bg);
+      line-height: 1.55;
+      padding: 32px 16px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .page {
+      max-width: 880px;
+      margin: 0 auto;
+      background: var(--paper);
+      border-radius: 14px;
+      box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+      overflow: hidden;
+    }
+
+    /* ---------- Header ---------- */
+    header {
+      display: flex;
+      gap: 28px;
+      align-items: center;
+      padding: 36px 40px 30px;
+      border-bottom: 1px solid var(--line);
+      background: linear-gradient(135deg, #ffffff 0%, #f7fbfa 100%);
+    }
+
+    .avatar {
+      flex: 0 0 auto;
+      width: 104px;
+      height: 104px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-size: 34px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border: 3px solid #cdeae6;
+      user-select: none;
+    }
+
+    .headline { min-width: 0; }
+
+    h1 {
+      font-size: 30px;
+      line-height: 1.15;
+      letter-spacing: -0.4px;
+      font-weight: 700;
+    }
+
+    .role {
+      margin-top: 4px;
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 1.2px;
+    }
+
+    .contact {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 18px;
+      margin-top: 12px;
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+
+    .contact span { display: inline-flex; align-items: center; gap: 6px; }
+    .contact a { color: var(--muted); text-decoration: none; border-bottom: 1px solid var(--line); }
+    .contact a:hover { color: var(--accent); border-color: var(--accent); }
+    .contact svg { width: 14px; height: 14px; flex: 0 0 auto; stroke: var(--accent); }
+
+    /* ---------- Layout ---------- */
+    .body {
+      display: grid;
+      grid-template-columns: 1fr 260px;
+      gap: 0;
+    }
+
+    main { padding: 30px 40px 40px; }
+
+    aside {
+      padding: 30px 32px 40px;
+      border-left: 1px solid var(--line);
+      background: #fafbfc;
+    }
+
+    section + section { margin-top: 28px; }
+
+    h2 {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1.6px;
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    h2::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: var(--line);
+    }
+
+    aside h2::after { display: none; }
+
+    p.summary { font-size: 14.5px; color: #333a45; }
+
+    /* ---------- Experience ---------- */
+    .item { position: relative; padding-left: 20px; padding-bottom: 20px; }
+    .item:last-child { padding-bottom: 0; }
+
+    .item::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 6px;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+
+    .item::after {
+      content: "";
+      position: absolute;
+      left: 4px;
+      top: 18px;
+      bottom: 0;
+      width: 1px;
+      background: var(--line);
+    }
+
+    .item:last-child::after { display: none; }
+
+    .item-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 2px 12px;
+      align-items: baseline;
+    }
+
+    .item-title { font-size: 15px; font-weight: 700; }
+    .item-org { font-size: 13.5px; color: var(--muted); font-weight: 500; }
+
+    .item-date {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 2px 9px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    ul.bullets {
+      list-style: none;
+      margin-top: 8px;
+      font-size: 13.8px;
+      color: #3b4250;
+    }
+
+    ul.bullets li {
+      position: relative;
+      padding-left: 14px;
+      margin-bottom: 4px;
+    }
+
+    ul.bullets li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0.68em;
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: #b8c2cc;
+    }
+
+    /* ---------- Skills / sidebar ---------- */
+    .tags { display: flex; flex-wrap: wrap; gap: 7px; }
+
+    .tag {
+      font-size: 12.5px;
+      font-weight: 500;
+      padding: 4px 10px;
+      border-radius: 7px;
+      background: #fff;
+      border: 1px solid var(--line);
+      color: #374151;
+    }
+
+    .lang { margin-bottom: 12px; }
+    .lang:last-child { margin-bottom: 0; }
+
+    .lang-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13.5px;
+      font-weight: 600;
+      margin-bottom: 5px;
+    }
+
+    .lang-row span:last-child { font-weight: 500; color: var(--muted); font-size: 12.5px; }
+
+    .bar {
+      height: 6px;
+      background: var(--line);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .bar > i {
+      display: block;
+      height: 100%;
+      border-radius: inherit;
+      background: var(--accent);
+    }
+
+    .edu-title { font-size: 14.5px; font-weight: 700; }
+    .edu-sub { font-size: 13px; color: var(--muted); margin-top: 2px; }
+    .edu-date { font-size: 12px; color: var(--accent); font-weight: 600; margin-top: 4px; }
+
+    .cert { font-size: 13.2px; color: #374151; padding: 6px 0; border-bottom: 1px dashed var(--line); }
+    .cert:last-child { border-bottom: 0; }
+
+    /* ---------- Footer ---------- */
+    footer {
+      padding: 16px 40px;
+      border-top: 1px solid var(--line);
+      font-size: 12px;
+      color: #8a94a1;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    /* ---------- Responsive ---------- */
+    @media (max-width: 760px) {
+      body { padding: 14px 10px; }
+      header { flex-direction: column; text-align: center; padding: 28px 22px 24px; gap: 16px; }
+      .contact { justify-content: center; }
+      .body { grid-template-columns: 1fr; }
+      main { padding: 24px 22px; }
+      aside { border-left: 0; border-top: 1px solid var(--line); padding: 24px 22px 30px; }
+      footer { padding: 14px 22px; justify-content: center; text-align: center; }
+    }
+
+    /* ---------- Print ---------- */
+    @media print {
+      body { background: #fff; padding: 0; }
+      .page { box-shadow: none; border-radius: 0; max-width: 100%; }
+      header, main, aside { padding-left: 24px; padding-right: 24px; }
+      .item, .lang { break-inside: avoid; }
+      h2 { break-after: avoid; }
+      .tag { background: transparent; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header>
+      <div class="avatar" aria-hidden="true">AM</div>
+      <div class="headline">
+        <h1>Alex Morgan</h1>
+        <div class="role">Full-Stack Web Developer</div>
+        <div class="contact">
+          <span>
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v16H4z"/><path d="m4 6 8 6 8-6"/></svg>
+            <a href="mailto:alex.morgan@example.com">alex.morgan@example.com</a>
+          </span>
+          <span>
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.6a2 2 0 0 1-.5 2.1L8.1 9.7a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.8.3 1.7.6 2.6.7a2 2 0 0 1 1.9 2.3z"/></svg>
+            +1 (555) 010-2030
+          </span>
+          <span>
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            Berlin, Germany
+          </span>
+          <span>
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg>
+            <a href="#">linkedin.com/in/alexmorgan</a>
+          </span>
+        </div>
+      </div>
+    </header>
+
+    <div class="body">
+      <main>
+        <section>
+          <h2>Profile</h2>
+          <p class="summary">
+            Full-stack developer with 6+ years of experience designing and shipping reliable web
+            applications. I enjoy turning complex requirements into clean interfaces and maintainable
+            systems, and I care deeply about performance, accessibility, and developer experience.
+          </p>
+        </section>
+
+        <section>
+          <h2>Experience</h2>
+
+          <article class="item">
+            <div class="item-top">
+              <div>
+                <div class="item-title">Senior Web Developer</div>
+                <div class="item-org">Northwind Digital</div>
+              </div>
+              <span class="item-date">2022 — Present</span>
+            </div>
+            <ul class="bullets">
+              <li>Led the rebuild of the customer portal in React and Node.js, cutting page load time by 45%.</li>
+              <li>Introduced a shared component library and CI pipeline, reducing UI bugs by 30%.</li>
+              <li>Mentored four junior developers and ran weekly code review sessions.</li>
+            </ul>
+          </article>
+
+          <article class="item">
+            <div class="item-top">
+              <div>
+                <div class="item-title">Web Developer</div>
+                <div class="item-org">Bluepeak Studio</div>
+              </div>
+              <span class="item-date">2019 — 2022</span>
+            </div>
+            <ul class="bullets">
+              <li>Built and maintained 20+ client websites and e-commerce stores.</li>
+              <li>Developed a reusable CMS theme system used across all agency projects.</li>
+              <li>Improved average Lighthouse performance score from 62 to 94.</li>
+            </ul>
+          </article>
+
+          <article class="item">
+            <div class="item-top">
+              <div>
+                <div class="item-title">Junior Developer</div>
+                <div class="item-org">TechLabs GmbH</div>
+              </div>
+              <span class="item-date">2018 — 2019</span>
+            </div>
+            <ul class="bullets">
+              <li>Implemented responsive layouts and REST API integrations.</li>
+              <li>Wrote automated tests and helped migrate legacy pages to modern standards.</li>
+            </ul>
+          </article>
+        </section>
+
+        <section>
+          <h2>Selected Projects</h2>
+          <article class="item">
+            <div class="item-top">
+              <div>
+                <div class="item-title">TaskFlow</div>
+                <div class="item-org">Open-source project management board</div>
+              </div>
+              <span class="item-date">2023</span>
+            </div>
+            <ul class="bullets">
+              <li>Real-time Kanban board with drag-and-drop, built with React and WebSockets.</li>
+            </ul>
+          </article>
+          <article class="item">
+            <div class="item-top">
+              <div>
+                <div class="item-title">FormKit Lite</div>
+                <div class="item-org">Lightweight form validation library</div>
+              </div>
+              <span class="item-date">2021</span>
+            </div>
+            <ul class="bullets">
+              <li>Zero-dependency library with 1.2k GitHub stars and 40k weekly downloads.</li>
+            </ul>
+          </article>
+        </section>
+      </main>
+
+      <aside>
+        <section>
+          <h2>Skills</h2>
+          <div class="tags">
+            <span class="tag">HTML5</span>
+            <span class="tag">CSS3</span>
+            <span class="tag">JavaScript</span>
+            <span class="tag">TypeScript</span>
+            <span class="tag">React</span>
+            <span class="tag">Node.js</span>
+            <span class="tag">PHP</span>
+            <span class="tag">MySQL</span>
+            <span class="tag">Git</span>
+            <span class="tag">Docker</span>
+            <span class="tag">Figma</span>
+            <span class="tag">Accessibility</span>
+          </div>
+        </section>
+
+        <section>
+          <h2>Languages</h2>
+          <div class="lang">
+            <div class="lang-row"><span>English</span><span>Native</span></div>
+            <div class="bar"><i style="width: 100%"></i></div>
+          </div>
+          <div class="lang">
+            <div class="lang-row"><span>German</span><span>Fluent</span></div>
+            <div class="bar"><i style="width: 80%"></i></div>
+          </div>
+          <div class="lang">
+            <div class="lang-row"><span>Spanish</span><span>Basic</span></div>
+            <div class="bar"><i style="width: 35%"></i></div>
+          </div>
+        </section>
+
+        <section>
+          <h2>Education</h2>
+          <div class="edu-title">B.Sc. Computer Science</div>
+          <div class="edu-sub">Technical University of Berlin</div>
+          <div class="edu-date">2014 — 2018</div>
+        </section>
+
+        <section>
+          <h2>Certifications</h2>
+          <div class="cert">AWS Certified Developer – Associate</div>
+          <div class="cert">Google UX Design Certificate</div>
+        </section>
+      </aside>
+    </div>
+
+    <footer>
+      <span>References available upon request.</span>
+      <span>Last updated: December 2026</span>
+    </footer>
+  </div>
+</body>
+</html>
